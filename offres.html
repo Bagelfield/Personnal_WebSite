@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offres - Vincent Migot - Consulting en développement Web</title>
+  <meta name="description" content="Découvrez les offres de Vincent Migot pour le développement de site vitrine, site e-commerce et application web." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Offres - Vincent Migot - Consulting en développement Web" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.votre-domaine.fr/offres.html" />
+  <link rel="canonical" href="https://www.votre-domaine.fr/offres.html" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Tab-specific styles for offres page */
+    .tabs-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem calc(var(--logo-size) + 2rem);
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 2rem;
+    }
+
+    .tab-button {
+      background: transparent;
+      border: none;
+      color: var(--clr-text-muted);
+      padding: 1rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition);
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-button:hover {
+      color: var(--clr-text);
+    }
+
+    .tab-button.active {
+      color: var(--clr-accent);
+      border-bottom-color: var(--clr-accent);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .offer-card {
+      background: var(--clr-surface);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--clr-accent);
+    }
+
+    .offer-card h3 {
+      color: var(--clr-text);
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .offer-card p {
+      color: var(--clr-text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .offer-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .offer-features li {
+      color: var(--clr-text);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .offer-features li::before {
+      content: "→";
+      color: var(--clr-accent);
+      font-size: 0.8rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: var(--clr-accent);
+      color: var(--clr-text);
+      padding: 0.75rem 1.5rem;
+      border-radius: 3px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: background-color var(--transition);
+      font-size: 0.875rem;
+    }
+
+    .cta-button:hover {
+      background-color: var(--clr-accent-dim);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .tabs-container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .tab-button {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+  <img src="logo.png" class="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="siteHeader" id="burgerBtn" alt="Vincent Migot" class="burger-logo" />
+  <header class="site-header" id="siteHeader" role="banner">
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul role="list">
+        <li><a href="index.html"    class="nav-link">Accueil</a></li>
+        <li><a href="a-propos.html" class="nav-link">À propos</a></li>
+        <li><a href="offres.html"   class="nav-link active">Offres</a></li>
+        <li><a href="contact.html"  class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <address class="header-contact">
+      <a href="mailto:contact@vmigot97@gmail.com">vmigot97@gmail.com</a>
+    </address>
+  </header>
+
+  <div class="site-body">
+    <main class="site-main" role="main" style="padding:0; gap:0;">
+
+      <!-- Offers Hero Section -->
+      <section class="offers-hero" aria-labelledby="offers-tagline">
+        <h1 id="offers-tagline" class="offers-tagline">
+          Mes offres de développement web
+        </h1>
+        <p class="offers-sub">
+          Des solutions sur mesure pour vos besoins spécifiques, du site vitrine simple à l'application web complexe.
+        </p>
+      </section>
+
+      <!-- Tabs Container -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="vitrine">Site Vitrine</button>
+          <button class="tab-button" data-tab="ecommerce">Site E-commerce</button>
+          <button class="tab-button" data-tab="application">Application Web</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="vitrine-tab" class="tab-content active">
+          <div class="offer-card">
+            <h3>Site Vitrine Professionnel</h3>
+            <p>
+              Un site vitrine élégant et performant pour présenter votre activité, vos services et votre expertise en ligne.
+            </p>
+            <ul class="offer-features">
+              <li>Design responsive adapté à tous les écrans</li>
+              <li>Optimisation SEO de base</li>
+              <li>Chargement rapide optimisé</li>
+              <li>Formulaire de contact personnalisé</li>
+              <li>Intégration de vos réseaux sociaux</li>
+              <li>Pages illimitées (services, équipe, réalisations, etc.)</li>
+              <li>Système de gestion de contenu simple</li>
+              <li>Hébergement et domaine inclus la première année</li>
+            </ul>
+            <a href="contact.html" class="cta-button">Obtenir un devis</a>
+          </div>
+        </div>
+
+        <div id="ecommerce-tab" class="tab-content">
+          <div class="offer-card">
+            <h3>Site E-commerce Complet</h3>
+            <p>
+              Une boutique en ligne sécurisée et évolutive pour vendre vos produits ou services avec une expérience client optimale.
+            </p>
+            <ul class="offer-features">
+              <li>Catalogue produit illimité avec variantes</li>
+              <li>Panier sécurisé et processus de paiement</li>
+              <li>Intégration de multiples passerelles de paiement</li>
+              <li>Gestion des stocks en temps réel</li>
+              <li>Système de codes promo et réductions</li>
+              <li>Gestion des commandes et livraisons</li>
+              <li>Tableau de bord analytique complet</li>
+              <li>Conformité RGPD et sécurité renforcée</li>
+              <li>Optimisation mobile et performances</li>
+            </ul>
+            <a href="contact.html" class="cta-button">Obtenir un devis</a>
+          </div>
+        </div>
+
+        <div id="application-tab" class="tab-content">
+          <div class="offer-card">
+            <h3>Application Web Sur Mesure</h3>
+            <p>
+              Une application web personnalisée pour automatiser vos processus métiers et améliorer votre productivité.
+            </p>
+            <ul class="offer-features">
+              <li>Architecture évolutive et maintenable</li>
+              <li>Interface utilisateur intuitive et responsive</li>
+              <li>Authentification et gestion des utilisateurs</li>
+              <li>Base de données sécurisée et optimisée</li>
+              <li>API RESTful ou GraphQL selon vos besoins</li>
+              <li>Intégration avec vos systèmes existants</li>
+              <li>Tests automatisés et déploiement continu</li>
+              <li>Monitoring et analytics avancés</li>
+              <li>Documentation technique complète</li>
+              <li>Formation et transfert de compétences</li>
+            </ul>
+            <a href="contact.html" class="cta-button">Obtenir un devis</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div id="logo-container">
+        <a href="https://www.instagram.com/gemaa_cabinet/" target="_blank" aria-label="Instagram GEMAA">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-12 h-12">
+          <path fill="#ffffff" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/vincent-migot/" target="_blank" aria-label="LinkedIn Vincent Migot">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-12 h-12">
+            <path fill="#ffffff" d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"></path>
+          </svg>
+        </a>
+        <a href="mailto:contact@vmigot97@gmail.com" target="_blank" aria-label="Email Vincent Migot">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-12 h-12">
+            <path fill="#ffffff" d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path>
+          </svg>
+        </a>
+        <a href="tel:0666338776" target="_blank" aria-label="Téléphone Vincent Migot">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-12 h-12">
+            <path fill="#ffffff" d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"></path>
+          </svg>
+        </a>
+      </div>
+      <small class="footer-copy">&copy; <time datetime="2026">2026</time> Vincent Migot. Tous droits réservés.</small>
+    </footer>
+  </div>
+
+  <script src="burger.js"></script>
+  <script>
+    // Tab functionality for offres page
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabButtons = document.querySelectorAll('.tab-button');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Remove active class from all buttons and contents
+          tabButtons.forEach(btn => btn.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+
+          // Add active class to clicked button
+          button.classList.add('active');
+
+          // Show corresponding tab content
+          const tabId = button.getAttribute('data-tab') + '-tab';
+          document.getElementById(tabId).classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
